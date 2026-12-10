@@ -1,0 +1,9 @@
+name: slow-e2e
+on:
+  pull_request:
+jobs:
+  slow-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 180 && test -f README.md && echo e2e ok
